@@ -1,0 +1,61 @@
+{
+  "name": "peoplesearch",
+  "version": "1.0.2",
+  "description": "Official TypeScript/JavaScript SDK and CLI for PeopleSearch.im: plain-English B2B people and company search, verified work emails, email verification, LinkedIn enrichment, and AI agent tools.",
+  "type": "module",
+  "main": "./index.cjs",
+  "module": "./index.mjs",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.mjs",
+      "require": "./index.cjs"
+    }
+  },
+  "bin": {
+    "peoplesearch": "bin/peoplesearch.mjs"
+  },
+  "files": [
+    "index.mjs",
+    "index.cjs",
+    "index.d.ts",
+    "bin/peoplesearch.mjs",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "peoplesearch",
+    "people-search",
+    "email-finder",
+    "bulk-email-finder",
+    "email-verification",
+    "b2b-data",
+    "lead-generation",
+    "sales-intelligence",
+    "recruiting",
+    "linkedin",
+    "enrichment",
+    "apollo-alternative",
+    "zoominfo-alternative",
+    "mcp",
+    "ai-agent",
+    "typescript",
+    "sdk"
+  ],
+  "homepage": "https://peoplesearch.im/developers",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/founden-bot/peoplesearch-js.git"
+  },
+  "bugs": {
+    "url": "https://peoplesearch.im/support"
+  },
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/client.test.mjs"
+  }
+}
