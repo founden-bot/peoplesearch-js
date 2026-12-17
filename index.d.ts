@@ -12,20 +12,20 @@ export interface PeopleSearchClientOptions {
 export interface SearchPeopleOptions {
   filters?: Record<string, unknown>;
   limit?: number;
-  page?: number;
+  page?: string;
   drop?: string[];
 }
 
 export interface SearchCompaniesOptions {
   filters?: Record<string, unknown>;
   limit?: number;
-  page?: number;
+  page?: string;
 }
 
 export interface DeliverPeopleOptions {
   filters?: Record<string, unknown>;
   count?: number;
-  page?: number;
+  page?: string;
   drop?: string[];
   withEmail?: boolean;
 }
@@ -81,8 +81,21 @@ export class PeopleSearchClient {
   findLinkedInEmail(url: string): Promise<Record<string, unknown>>;
   lookupCompany(url: string): Promise<Record<string, unknown>>;
 
+  companyIntel(domain: string): Promise<Record<string, unknown>>;
+  domainWhois(domain: string): Promise<Record<string, unknown>>;
+  websiteContacts(domain: string): Promise<Record<string, unknown>>;
+  techStack(domain: string): Promise<Record<string, unknown>>;
+  emailProvider(domain: string): Promise<Record<string, unknown>>;
+  companyJobs(domain: string): Promise<Record<string, unknown>>;
+  impressumLookup(domain: string): Promise<Record<string, unknown>>;
+  sslCtLookup(domain: string): Promise<Record<string, unknown>>;
+  githubOrgSignals(domain: string): Promise<Record<string, unknown>>;
+  secEdgarFilings(domain: string): Promise<Record<string, unknown>>;
+
   credits(): Promise<Record<string, unknown>>;
-  contacts(opts?: { limit?: number }): Promise<Record<string, unknown>>;
+  packs(): Promise<Record<string, unknown>>;
+  checkout(opts?: { pack?: "starter" | "starter19" | "scale" | "agency" | "bulk299"; plan?: "monthly-starter" | "monthly-growth" | "monthly-agency" }): Promise<Record<string, unknown>>;
+  contacts(opts?: { limit?: number; withEmail?: boolean }): Promise<Record<string, unknown>>;
 
   runOpenAITool(name: string, args: Record<string, unknown>): Promise<Record<string, unknown>>;
 }
