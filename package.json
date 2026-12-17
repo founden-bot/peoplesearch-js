@@ -1,7 +1,7 @@
 {
   "name": "peoplesearch",
-  "version": "1.0.2",
-  "description": "Official TypeScript/JavaScript SDK and CLI for PeopleSearch.im: plain-English B2B people and company search, verified work emails, email verification, LinkedIn enrichment, and AI agent tools.",
+  "version": "1.2.3",
+  "description": "Official TypeScript/JavaScript SDK and CLI for PeopleSearch.im: B2B people search, live SMTP-verified work emails, LinkedIn enrichment, and live company/domain intelligence.",
   "type": "module",
   "main": "./index.cjs",
   "module": "./index.mjs",
@@ -49,13 +49,10 @@
   "homepage": "https://peoplesearch.im/developers",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/founden-bot/peoplesearch-js.git"
+    "url": "git+https://github.com/founden-bot/peoplesearch-workflows.git"
   },
   "bugs": {
     "url": "https://peoplesearch.im/support"
   },
-  "license": "MIT",
-  "scripts": {
-    "test": "node --test test/client.test.mjs"
-  }
+  "license": "MIT"
 }
