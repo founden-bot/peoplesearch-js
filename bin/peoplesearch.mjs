@@ -7,12 +7,12 @@
  *   npx peoplesearch verify "name@company.com"
  *   npx peoplesearch credits
  */
-import { PeopleSearchClient } from "../index.mjs";
+import { PeopleSearchClient, SDK_VERSION } from "../index.mjs";
 
 const [cmd, ...args] = process.argv.slice(2);
 
 function help() {
-  console.log(`PeopleSearch.im CLI (v1.0.0)
+  console.log(`PeopleSearch.im CLI (v${SDK_VERSION})
 
 Usage:
   peoplesearch search "<plain-English query>" [--limit 5]
