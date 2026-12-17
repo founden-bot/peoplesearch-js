@@ -1,11 +1,11 @@
-"use strict";
-
 /**
- * CommonJS wrapper for the PeopleSearch.im SDK (same API as index.mjs).
+ * Official zero-dependency JavaScript/TypeScript SDK for the PeopleSearch.im REST API.
+ * Works on Node 18+, Edge runtimes, Bun, and Deno (uses standard fetch).
  */
+
 const DEFAULT_BASE_URL = "https://peoplesearch.im";
-const DEFAULT_TIMEOUT_MS = 30000;
-const SDK_VERSION = "1.0.0";
+const DEFAULT_TIMEOUT_MS = 30_000;
+const SDK_VERSION = "1.2.3";
 
 class PeopleSearchError extends Error {
   constructor(message, statusCode = null, payload = null) {
@@ -97,6 +97,54 @@ const OPENAI_TOOLS = [
       },
     },
   },
+  {
+    type: "function",
+    function: {
+      name: "company_intel",
+      description: "Live 24/7 public-web company and domain intelligence: website emails, phones, socials, tech stack, RDAP/WHOIS age, MX/SPF/DMARC, open ATS jobs, and legal directors (1 credit).",
+      parameters: {
+        type: "object",
+        properties: { domain: { type: "string", description: "Company domain or website URL, e.g. stripe.com." } },
+        required: ["domain"],
+      },
+    },
+  },
+  {
+    type: "function",
+    function: {
+      name: "domain_whois",
+      description: "Authoritative RDAP/WHOIS lookup returning registrar, creation date, domain age, expiry, nameservers, and DNSSEC (1 credit).",
+      parameters: {
+        type: "object",
+        properties: { domain: { type: "string", description: "Domain name, e.g. stripe.com." } },
+        required: ["domain"],
+      },
+    },
+  },
+  {
+    type: "function",
+    function: {
+      name: "website_contacts",
+      description: "Extract public emails, phone numbers, social links, and team LinkedIn profiles live from a company website (1 credit).",
+      parameters: {
+        type: "object",
+        properties: { domain: { type: "string", description: "Website domain or URL, e.g. linear.app." } },
+        required: ["domain"],
+      },
+    },
+  },
+  {
+    type: "function",
+    function: {
+      name: "tech_stack",
+      description: "Detect CMS, ecommerce, analytics, CRM, payments, CDN/hosting, and JS frameworks on any live website (1 credit).",
+      parameters: {
+        type: "object",
+        properties: { domain: { type: "string", description: "Website domain or URL, e.g. shopify.com." } },
+        required: ["domain"],
+      },
+    },
+  },
 ];
 
 class PeopleSearchClient {
@@ -149,19 +197,23 @@ class PeopleSearchClient {
         }
       }
       if (!res.ok) {
-        const msg =
-          (parsed && (parsed.error || parsed.message)) ||
+        const baseMsg =
+          (parsed && (parsed.message || parsed.error)) ||
           `HTTP ${res.status} calling ${path}${raw ? `: ${raw.slice(0, 200)}` : ""}`;
-        throw new PeopleSearchError(String(msg), res.status, parsed);
+        const buyUrl = parsed && parsed.topUp && typeof parsed.topUp.buyUrl === "string" ? parsed.topUp.buyUrl : null;
+        const msg = buyUrl && !String(baseMsg).includes(buyUrl) ? `${baseMsg} Top up: ${buyUrl}` : String(baseMsg);
+        throw new PeopleSearchError(msg, res.status, parsed);
       }
       return parsed ?? {};
     } catch (err) {
       if (err instanceof PeopleSearchError) throw err;
-      throw new PeopleSearchError(`Network error calling ${path}: ${err && err.message ? err.message : String(err)}`, null, null);
+      throw new PeopleSearchError(`Network error calling ${path}: ${err?.message || String(err)}`, null, null);
     } finally {
       clearTimeout(timer);
     }
   }
+
+  // ---- Core Search & Delivery ----
 
   searchPeople(query, opts = {}) {
     const payload = { entity: "people" };
@@ -183,7 +235,10 @@ class PeopleSearchClient {
   }
 
   deliverPeople(query, opts = {}) {
-    const payload = { count: opts.count ?? 5, withEmail: opts.withEmail ?? false };
+    const payload = {
+      count: opts.count ?? 5,
+    };
+    if (opts.withEmail !== undefined) payload.withEmail = Boolean(opts.withEmail);
     if (query !== undefined && query !== null) payload.query = query;
     if (opts.filters !== undefined) payload.filters = opts.filters;
     if (opts.page !== undefined) payload.page = opts.page;
@@ -192,12 +247,16 @@ class PeopleSearchClient {
   }
 
   revealProfile(token, opts = {}) {
-    return this._request("POST", "/api/v1/reveal", { body: { token, withEmail: opts.withEmail ?? false } });
+    const body = { token };
+    if (opts.withEmail !== undefined) body.withEmail = Boolean(opts.withEmail);
+    return this._request("POST", "/api/v1/reveal", { body });
   }
 
   getWorkEmail(personId) {
     return this._request("POST", "/api/v1/email", { body: { id: personId } });
   }
+
+  // ---- Single-Lookup Tools (/api/v1/tools) ----
 
   runTool(tool, input) {
     return this._request("POST", "/api/v1/tools", { body: { tool, input } });
@@ -238,18 +297,80 @@ class PeopleSearchClient {
     return this.runTool("company-lookup", { url });
   }
 
+  // ---- 24/7 Zero-Provider Public-Data Intelligence (/api/v1/tools/<tool>) ----
+
+  companyIntel(domain) {
+    return this._request("GET", "/api/v1/tools/company-intel", { params: { domain } });
+  }
+
+  domainWhois(domain) {
+    return this._request("GET", "/api/v1/tools/domain-whois", { params: { domain } });
+  }
+
+  websiteContacts(domain) {
+    return this._request("GET", "/api/v1/tools/website-contacts", { params: { domain } });
+  }
+
+  techStack(domain) {
+    return this._request("GET", "/api/v1/tools/tech-stack", { params: { domain } });
+  }
+
+  emailProvider(domain) {
+    return this._request("GET", "/api/v1/tools/email-provider", { params: { domain } });
+  }
+
+  companyJobs(domain) {
+    return this._request("GET", "/api/v1/tools/company-jobs", { params: { domain } });
+  }
+
+  impressumLookup(domain) {
+    return this._request("GET", "/api/v1/tools/impressum-lookup", { params: { domain } });
+  }
+
+  sslCtLookup(domain) {
+    return this._request("GET", "/api/v1/tools/ssl-ct-lookup", { params: { domain } });
+  }
+
+  githubOrgSignals(domain) {
+    return this._request("GET", "/api/v1/tools/github-org-signals", { params: { domain } });
+  }
+
+  secEdgarFilings(domain) {
+    return this._request("GET", "/api/v1/tools/sec-edgar-filings", { params: { domain } });
+  }
+
+  // ---- Account, Billing & Contacts ----
+
   credits() {
     return this._request("GET", "/api/v1/credits");
   }
 
-  contacts(opts = {}) {
-    return this._request("GET", "/api/v1/contacts", { params: { limit: opts.limit } });
+  packs() {
+    return this._request("GET", "/api/v1/packs");
   }
+
+  checkout(opts = {}) {
+    const body = {};
+    if (opts.plan) body.plan = opts.plan;
+    else body.pack = opts.pack || "starter";
+    return this._request("POST", "/api/v1/checkout", { body });
+  }
+
+  contacts(opts = {}) {
+    const params = { limit: opts.limit };
+    if (opts.withEmail !== undefined) params.withEmail = String(Boolean(opts.withEmail));
+    return this._request("GET", "/api/v1/contacts", { params });
+  }
+
+  // ---- Agent Helper ----
 
   runOpenAITool(name, args) {
     if (name === "search_people") return this.searchPeople(args.query, { limit: args.limit });
     if (name === "deliver_people") {
-      return this.deliverPeople(args.query, { count: args.count ?? 5, withEmail: args.with_email ?? true });
+      return this.deliverPeople(args.query, {
+        count: args.count ?? 5,
+        withEmail: args.with_email ?? true,
+      });
     }
     if (name === "find_work_email") {
       return this.findWorkEmail({
@@ -260,9 +381,19 @@ class PeopleSearchClient {
     }
     if (name === "lookup_linkedin_profile") return this.lookupLinkedInProfile(args.url);
     if (name === "verify_email") return this.verifyEmail(args.email);
+    if (name === "company_intel") return this.companyIntel(args.domain);
+    if (name === "domain_whois") return this.domainWhois(args.domain);
+    if (name === "website_contacts") return this.websiteContacts(args.domain);
+    if (name === "tech_stack") return this.techStack(args.domain);
+    if (name === "email_provider") return this.emailProvider(args.domain);
+    if (name === "company_jobs") return this.companyJobs(args.domain);
+    if (name === "ssl_ct_lookup") return this.sslCtLookup(args.domain);
+    if (name === "github_org_signals") return this.githubOrgSignals(args.domain);
+    if (name === "sec_edgar_filings") return this.secEdgarFilings(args.domain);
     throw new Error(`Unknown PeopleSearch tool: ${name}`);
   }
 }
+
 
 module.exports = {
   DEFAULT_BASE_URL,
