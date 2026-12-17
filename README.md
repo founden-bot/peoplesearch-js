@@ -109,3 +109,11 @@ Full 30-Actor catalog & code recipes: [peoplesearch.im/developers/apify](https:/
 - **Public Postman Workspace (all 29 live endpoints):** [PeopleSearch.im on Postman API Network](https://www.postman.com/peoplesearchim/peoplesearch-im-people-search-email-finder-api/overview)
 - **12 HTTP 402 Pay-Per-Call Endpoints (no API key or subscription):** [`/.well-known/x402.json`](https://peoplesearch.im/.well-known/x402.json) covers 6 instant company/domain intelligence endpoints ($0.01 to $0.02/call) plus 6 B2B people and verified email endpoints over Base USDC (x402) and Stripe MPP.
 - **Full OpenAPI 3.1 Spec:** [`https://peoplesearch.im/openapi.json`](https://peoplesearch.im/openapi.json)
+
+## More Developer Guides & Templates
+
+- **HTTP 402 Pay-Per-Call (x402 & Stripe MPP, zero signup):** https://peoplesearch.im/developers/x402
+- **CLI & GitHub Action (`founden-bot/peoplesearch-action@v1`):** https://peoplesearch.im/developers/cli
+- **Ready-to-Run Templates (Clay, n8n, LangChain, CrewAI, OpenAI Agents):** https://peoplesearch.im/developers/templates
+- **Remote MCP Server (Claude, ChatGPT, Cursor, Windsurf):** https://peoplesearch.im/mcp
+- **One-Time Credit Packs (from $5, never expire):** https://peoplesearch.im/pricing
