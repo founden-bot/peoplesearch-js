@@ -127,3 +127,12 @@ Full 30-Actor catalog & code recipes: [peoplesearch.im/developers/apify](https:/
 - **Live Docs via Context7 MCP:** `/founden-bot/peoplesearch-mcp`, `/founden-bot/peoplesearch-python`, `/founden-bot/peoplesearch-js`
 - **Verified n8n Cloud Node:** `n8n-nodes-peoplesearch` ([n8n guide](https://peoplesearch.im/developers/n8n))
 - **16 Pay-Per-Call HTTP 402 Endpoints (x402 Base USDC & Tempo MPP):** [peoplesearch.im/developers/x402](https://peoplesearch.im/developers/x402)
+
+## Multi-Assistant MCP & Q1 2027 Prospecting
+
+Use the same PeopleSearch.im API key and shared credit balance ($0 seat fees) across every AI assistant:
+
+- **Claude (Claude.ai, Desktop, Claude Code):** [Claude MCP & Official Plugin Guide](https://peoplesearch.im/mcp/claude)
+- **Perplexity (Desktop, Comet, Sonar workflows):** [Perplexity MCP Prospecting Guide](https://peoplesearch.im/mcp/perplexity)
+- **Gemini CLI:** Official Gemini CLI Extensions Gallery (`gemini extensions install https://github.com/founden-bot/peoplesearch-mcp`)
+- **Pricing:** 10 free credits on signup, Monthly Rollover Plans from $19/mo (unused credits roll over, cancel anytime), or non-expiring packs from $5 at [peoplesearch.im/pricing](https://peoplesearch.im/pricing).
