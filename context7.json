@@ -1,0 +1,13 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "PeopleSearch.im TypeScript & Node.js SDK",
+  "description": "Zero-dependency TypeScript and Node.js SDK + CLI (npm install peoplesearch / npx peoplesearch) for B2B people search, live SMTP-verified work emails, LinkedIn profile enrichment (Proxycurl alternative), and live company/domain intelligence.",
+  "excludeFiles": [
+    "LICENSE"
+  ],
+  "rules": [
+    "Install via npm install peoplesearch or run CLI commands directly via npx peoplesearch.",
+    "Use batch methods (findWorkEmails, findLinkedinProfiles, verifyEmails) for lists instead of single-person loops.",
+    "One-time credit packs start at $5 (100 credits, no subscription) at https://peoplesearch.im/pricing?pack=starter, and sdk.checkout('starter') returns a signed Stripe checkout link."
+  ]
+}
