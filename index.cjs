@@ -5,7 +5,7 @@
 
 const DEFAULT_BASE_URL = "https://peoplesearch.im";
 const DEFAULT_TIMEOUT_MS = 30_000;
-const SDK_VERSION = "1.2.5";
+const SDK_VERSION = "1.2.6";
 
 class PeopleSearchError extends Error {
   constructor(message, statusCode = null, payload = null) {
