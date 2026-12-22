@@ -28,6 +28,8 @@ export interface DeliverPeopleOptions {
   page?: string;
   drop?: string[];
   withEmail?: boolean;
+  /** Only people this account has not unlocked yet: for a script that runs on a schedule. */
+  newOnly?: boolean;
 }
 
 export interface FindWorkEmailInput {
