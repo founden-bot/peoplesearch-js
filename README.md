@@ -46,6 +46,8 @@ const email = await client.findWorkEmail({
 const check = await client.verifyEmail("jane@example.com");
 ```
 
+Running it on a schedule? The same request brings the same people, and the ones you own are free. Add `newOnly: true` to skip everyone your account has unlocked before, so each run brings the next people.
+
 ## CLI usage
 
 ```bash
