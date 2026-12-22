@@ -1,6 +1,6 @@
 {
   "name": "peoplesearch",
-  "version": "1.2.5",
+  "version": "1.2.6",
   "description": "Official TypeScript/JavaScript SDK and CLI for PeopleSearch.im: B2B people search, live SMTP-verified work emails, LinkedIn enrichment, and live company/domain intelligence.",
   "type": "module",
   "main": "./index.cjs",
