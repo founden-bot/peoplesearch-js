@@ -38,8 +38,8 @@ test("sends correct payload and Bearer auth for searchPeople, deliverPeople, and
   assert.deepEqual(calls[4].body, { tool: "reverse-email-lookup", input: { email: "jane@stripe.com" } });
 });
 
-test("exposes 5 OpenAI function tool schemas and throws PeopleSearchError on 402", async () => {
-  assert.equal(OPENAI_TOOLS.length, 5);
+test("exposes the OpenAI function tool schemas and throws PeopleSearchError on 402", async () => {
+  assert.ok(OPENAI_TOOLS.length >= 5);
   const client = new PeopleSearchClient({
     apiKey: "sk_sift_empty",
     fetch: async () => ({

@@ -3,7 +3,8 @@
 Official zero-dependency TypeScript/JavaScript SDK and CLI for [PeopleSearch.im](https://peoplesearch.im): plain-English B2B people and company search, live-verified work emails, email verification, LinkedIn enrichment, and OpenAI-compatible AI agent tool definitions.
 
 - **Zero dependencies** (uses standard `fetch`; works on Node 18+, Edge, Bun, and Deno)
-- **Full TypeScript definitions** included (`index.d.ts`), dual ESM + CommonJS
+- **Ready to embed**: a people search for the users of your own product ([how](#put-people-search-in-your-own-product))
+- **Full TypeScript definitions** included, dual ESM + CommonJS
 - **Pay-as-you-go credits** (from $5 for 100 credits, $50 Scale for 1,800 credits, $150 Agency for 5,600 credits, or rollover plans from $19/mo; misses refunded automatically)
 - **Runnable MCP server** for Claude, Cursor, Windsurf, and Codex via `npx -y peoplesearch-mcp`
 
@@ -47,6 +48,43 @@ const check = await client.verifyEmail("jane@example.com");
 ```
 
 Running it on a schedule? The same request brings the same people, and the ones you own are free. Add `newOnly: true` to skip everyone your account has unlocked before, so each run brings the next people.
+
+## Put people search in your own product
+
+Building an ATS, a CRM, a sourcing or an outreach tool? Your users can search people and get their work email inside it, under your own name. Your key stays on your server, your own sign-in decides who may use it, and nothing they see mentions us.
+
+**Next.js with shadcn/ui.** One command adds the search, its server route and the daily removals job:
+
+```bash
+npx shadcn@latest add https://peoplesearch.im/r/people-search.json
+```
+
+It shows invented sample people until you set `PEOPLESEARCH_API_KEY`, so you can see it before you have a key.
+
+**Any JavaScript server** (Remix, SvelteKit, Hono, Bun, Workers; Express and Fastify through `toNodeHandler`):
+
+```ts
+import { createPeopleSearchHandler } from "peoplesearch/server";
+
+export const POST = createPeopleSearchHandler({
+  authorize: async (request) => {
+    const user = await currentUser(request); // your own sign-in
+    return user ? { customerId: user.companyId } : null; // null: refused, nothing spent
+  },
+  onUsage: async ({ customerId, credits }) => meter(customerId, credits),
+});
+```
+
+**Any page, without React.** The same search as one HTML tag that talks to your route:
+
+```html
+<script type="module" src="/js/people-search.js"></script> <!-- node_modules/peoplesearch/element.mjs, served by you -->
+<people-search endpoint="/api/people-search"></people-search>
+```
+
+**People who opt out leave your product too.** `syncRemovals` names the people you opened who asked out of the data since the last run, and `client.requestRemoval` passes on a request one of them sent you. Both are free.
+
+You may sell this to your own customers once you accept the [partner terms](https://peoplesearch.im/legal/partner-terms) online. No sales call, no minimum, ordinary prepaid credits. The whole guide, with Python and PHP: https://peoplesearch.im/developers/embed
 
 ## CLI usage
 

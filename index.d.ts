@@ -45,6 +45,25 @@ export interface FindLinkedInProfileInput {
   jobTitle?: string;
 }
 
+/** "person": the request named this person. "same_name": it gave only a name, and this is somebody of that name. */
+export type RemovalMatch = "person" | "same_name";
+
+export interface NamedPerson {
+  id?: string | number;
+  linkedinUrl?: string | null;
+  email?: string | null;
+  name?: string | null;
+  company?: string | null;
+}
+
+export interface RemovalsPage {
+  ok: true;
+  removed: { id: string; match: RemovalMatch; removedAt: string }[];
+  more: boolean;
+  /** Pass this as the next `since`. */
+  checkedAt: string;
+}
+
 export class PeopleSearchError extends Error {
   statusCode: number | null;
   payload: Record<string, unknown> | null;
@@ -98,6 +117,13 @@ export class PeopleSearchClient {
   packs(): Promise<Record<string, unknown>>;
   checkout(opts?: { pack?: "starter" | "starter19" | "scale" | "agency" | "bulk299"; plan?: "monthly-starter" | "monthly-growth" | "monthly-agency" }): Promise<Record<string, unknown>>;
   contacts(opts?: { limit?: number; withEmail?: boolean }): Promise<Record<string, unknown>>;
+
+  /** The people your account unlocked who were removed since a moment, by the id each unlock gave you. Free. */
+  removals(opts?: { since?: string; limit?: number }): Promise<RemovalsPage>;
+  /** Which of the people you hold are removed (up to 500 a call). Free. */
+  checkRemovals(people: NamedPerson[]): Promise<{ ok: true; checked: number; removed: { index: number; id: string | number | null; match: RemovalMatch }[]; unreadable: number[] }>;
+  /** Pass on a person's request to be removed: a linkedinUrl, an email, or a name with their company. Free. */
+  requestRemoval(person: NamedPerson & { message?: string }): Promise<{ ok: true; removed: true; requestId: string }>;
 
   runOpenAITool(name: string, args: Record<string, unknown>): Promise<Record<string, unknown>>;
 }

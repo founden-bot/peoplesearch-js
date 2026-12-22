@@ -1,0 +1,92 @@
+import type { RemovalMatch } from "./index.js";
+
+export type PeopleSearchAction = "search" | "reveal" | "email";
+
+/** Who is asking. `credits` is what they have left with YOU: a call that could cost more is refused before it is made. */
+export interface PeopleSearchCaller {
+  customerId?: string | number | null;
+  credits?: number;
+}
+
+export interface PeopleSearchUsage {
+  customerId: string | number | null;
+  action: PeopleSearchAction;
+  /** What the call kept of your credits: 1 for a person, 1 more when their work email was found. Misses are 0. */
+  credits: number;
+  personId: string | null;
+}
+
+export type PeopleSearchFailure = "unauthorized" | "out_of_credits" | "bad_request" | "empty_query" | "expired" | "removed" | "unavailable";
+
+export interface PeopleSearchHandlerOptions {
+  /** Your API key. Left out: the PEOPLESEARCH_API_KEY environment variable. */
+  apiKey?: string;
+  /** Runs before every call. Return who is asking, or null to refuse (401, nothing spent). */
+  authorize: (request: Request, context: { action: PeopleSearchAction }) => PeopleSearchCaller | true | null | undefined | false | Promise<PeopleSearchCaller | true | null | undefined | false>;
+  /** After a call that kept credits: count it against the customer. */
+  onUsage?: (usage: PeopleSearchUsage) => void | Promise<void>;
+  /** What went wrong on your side of it (no credits left, a wrong key). Your user only reads "not available right now". */
+  onError?: (error: unknown, context: { action: PeopleSearchAction; customerId: string | number | null }) => void | Promise<void>;
+  /** Look up the work email when a person is opened (default true). A request can say otherwise. */
+  withEmail?: boolean;
+  /** People per page, 1 to 25 (default 10). */
+  pageSize?: number;
+  /** The words your user reads for each failure. */
+  messages?: Partial<Record<PeopleSearchFailure, string>>;
+  /** Answer with invented sample people. On by itself when there is no key outside production. */
+  sample?: boolean;
+  baseUrl?: string;
+  timeoutMs?: number;
+  fetch?: typeof globalThis.fetch;
+}
+
+/** One person in a result list, before they are opened. */
+export interface PersonPreview {
+  key: string;
+  token: string;
+  name: string | null;
+  title: string | null;
+  industry: string | null;
+  companySize: number | null;
+  location: string | null;
+}
+
+export interface Person {
+  /** Keep this with the person: syncRemovals names people by it. */
+  id: string | null;
+  name: string | null;
+  firstName: string | null;
+  lastName: string | null;
+  title: string | null;
+  company: string | null;
+  companyWebsite: string | null;
+  companyIndustry: string | null;
+  companySize: number | null;
+  location: string | null;
+  linkedinUrl: string | null;
+  about: string | null;
+  email: string | null;
+  emailStatus: "found" | "searching" | "not_found" | "idle";
+}
+
+export type SearchAnswer = { ok: true; sample?: true; total: number; people: PersonPreview[]; next: string | null; widened: string[] };
+export type RevealAnswer = { ok: true; sample?: true; person: Person };
+export type EmailAnswer = { ok: true; sample?: true; id: string; email: string | null; emailStatus: "found" | "searching" | "not_found" };
+export type FailureAnswer = { ok: false; error: PeopleSearchFailure; message: string };
+
+export declare const DEFAULT_MESSAGES: Record<PeopleSearchFailure, string>;
+
+/** The people search for your own users: a standard Request in, a standard Response out. */
+export declare function createPeopleSearchHandler(options: PeopleSearchHandlerOptions): (request: Request) => Promise<Response>;
+
+/** The same handler for Express, Fastify or plain Node. */
+export declare function toNodeHandler(handler: (request: Request) => Promise<Response>): (req: any, res: any) => Promise<void>;
+
+/** Once a day: take the people who asked out of our data out of your product. Throws when the list could not be read. */
+export declare function syncRemovals(options: {
+  apiKey?: string;
+  since?: string | Date | null;
+  onRemoved: (removed: { id: string; match: RemovalMatch; removedAt: string }[]) => void | Promise<void>;
+  baseUrl?: string;
+  fetch?: typeof globalThis.fetch;
+}): Promise<{ removed: number; checkedAt: string }>;

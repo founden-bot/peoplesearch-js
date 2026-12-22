@@ -5,7 +5,7 @@
 
 export const DEFAULT_BASE_URL = "https://peoplesearch.im";
 export const DEFAULT_TIMEOUT_MS = 30_000;
-export const SDK_VERSION = "1.2.6";
+export const SDK_VERSION = "1.3.0";
 
 export class PeopleSearchError extends Error {
   constructor(message, statusCode = null, payload = null) {
@@ -361,6 +361,23 @@ export class PeopleSearchClient {
     const params = { limit: opts.limit };
     if (opts.withEmail !== undefined) params.withEmail = String(Boolean(opts.withEmail));
     return this._request("GET", "/api/v1/contacts", { params });
+  }
+
+  // ---- People who asked out of our data (free) ----
+
+  /** The people your account unlocked who were removed since a moment, by the id each unlock gave you. */
+  removals(opts = {}) {
+    return this._request("GET", "/api/v1/removals", { params: { since: opts.since, limit: opts.limit } });
+  }
+
+  /** Which of the people you hold are removed: up to 500 of { id?, linkedinUrl?, email?, name?, company? }. */
+  checkRemovals(people) {
+    return this._request("POST", "/api/v1/removals/check", { body: { people } });
+  }
+
+  /** Pass on a person's request to be removed. It takes effect at once, for every customer of ours. */
+  requestRemoval(person) {
+    return this._request("POST", "/api/v1/removals", { body: person });
   }
 
   // ---- Agent Helper ----
