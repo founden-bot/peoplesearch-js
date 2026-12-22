@@ -5,7 +5,7 @@
 
 const DEFAULT_BASE_URL = "https://peoplesearch.im";
 const DEFAULT_TIMEOUT_MS = 30_000;
-const SDK_VERSION = "1.2.3";
+const SDK_VERSION = "1.2.5";
 
 class PeopleSearchError extends Error {
   constructor(message, statusCode = null, payload = null) {
@@ -239,6 +239,7 @@ class PeopleSearchClient {
       count: opts.count ?? 5,
     };
     if (opts.withEmail !== undefined) payload.withEmail = Boolean(opts.withEmail);
+    if (opts.newOnly !== undefined) payload.newOnly = Boolean(opts.newOnly);
     if (query !== undefined && query !== null) payload.query = query;
     if (opts.filters !== undefined) payload.filters = opts.filters;
     if (opts.page !== undefined) payload.page = opts.page;
