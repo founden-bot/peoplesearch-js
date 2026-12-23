@@ -31,7 +31,7 @@ test("sends correct payload and Bearer auth for searchPeople, deliverPeople, and
   assert.equal(calls[2].url, "https://peoplesearch.im/api/v1/tools");
   assert.deepEqual(calls[2].body, {
     tool: "work-email-finder",
-    input: { firstname: "Jane", lastname: "Doe", companyOrDomain: "stripe.com" },
+    input: { firstname: "Jane", lastname: "Doe", domainOrCompany: "stripe.com" },
   });
 
   assert.deepEqual(calls[3].body, { tool: "email-verifier", input: { email: "jane@stripe.com" } });

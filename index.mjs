@@ -5,7 +5,7 @@
 
 export const DEFAULT_BASE_URL = "https://peoplesearch.im";
 export const DEFAULT_TIMEOUT_MS = 30_000;
-export const SDK_VERSION = "1.3.0";
+export const SDK_VERSION = "1.3.1";
 
 export class PeopleSearchError extends Error {
   constructor(message, statusCode = null, payload = null) {
@@ -264,7 +264,7 @@ export class PeopleSearchClient {
   }
 
   findWorkEmail({ firstname, lastname, companyOrDomain }) {
-    return this.runTool("work-email-finder", { firstname, lastname, companyOrDomain });
+    return this.runTool("work-email-finder", { firstname, lastname, domainOrCompany: companyOrDomain });
   }
 
   verifyEmail(email) {
