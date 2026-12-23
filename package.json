@@ -27,7 +27,7 @@
     "peoplesearch": "bin/peoplesearch.mjs"
   },
   "scripts": {
-    "test": "node --test test/"
+    "test": "node --test"
   },
   "files": [
     "index.mjs",
