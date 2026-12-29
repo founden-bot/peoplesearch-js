@@ -115,7 +115,7 @@ MIT
 ## API Keys and Prepaid Stripe Credit Packs
 
 1. Create a free account and generate an API key (`sk_sift_...`) at [peoplesearch.im/developers](https://peoplesearch.im/developers) (10 free credits included; preview search also works keyless).
-2. Top up anytime with one-time prepaid Stripe credit packs at [peoplesearch.im/pricing](https://peoplesearch.im/pricing) (credits never expire, zero seat fees, no required subscription):
+2. Top up anytime with one-time prepaid Stripe credit packs at [peoplesearch.im/pricing](https://peoplesearch.im/pricing) (credits are valid for 12 months from purchase, zero seat fees, no required subscription):
 
 | Pack | Price (One-Time) | Credits | Cost / Credit | Typical Output |
 | :--- | :--- | :--- | :--- | :--- |
@@ -144,7 +144,7 @@ Optional monthly rollover plans ($19/mo for 600 credits, $49/mo for 1,800 credit
 - **CLI & GitHub Action (`founden-bot/peoplesearch-action@v1`):** https://peoplesearch.im/developers/cli
 - **Ready-to-Run Templates (Clay, n8n, LangChain, CrewAI, OpenAI Agents):** https://peoplesearch.im/developers/templates
 - **Remote MCP Server (Claude, ChatGPT, Cursor, Windsurf):** https://peoplesearch.im/mcp
-- **One-Time Credit Packs (from $5, never expire):** https://peoplesearch.im/pricing
+- **One-Time Credit Packs (from $5, valid for 12 months):** https://peoplesearch.im/pricing
 
 ## AI Assistants, MCP & Live Docs (Claude, Perplexity, Gemini CLI, Cursor, Codex)
 
@@ -163,4 +163,4 @@ Use the same PeopleSearch.im API key and shared credit balance ($0 seat fees) ac
 - **Claude (Claude.ai, Desktop, Claude Code):** [Claude MCP & Official Plugin Guide](https://peoplesearch.im/mcp/claude)
 - **Perplexity (Desktop, Comet, Sonar workflows):** [Perplexity MCP Prospecting Guide](https://peoplesearch.im/mcp/perplexity)
 - **Gemini CLI:** Official Gemini CLI Extensions Gallery (`gemini extensions install https://github.com/founden-bot/peoplesearch-mcp`)
-- **Pricing:** 10 free credits on signup, Monthly Rollover Plans from $19/mo (unused credits roll over, cancel anytime), or non-expiring packs from $5 at [peoplesearch.im/pricing](https://peoplesearch.im/pricing).
+- **Pricing:** 10 free credits on signup, Monthly Rollover Plans from $19/mo (unused credits roll over, cancel anytime), or one-time packs from $5, valid for 12 months, at [peoplesearch.im/pricing](https://peoplesearch.im/pricing).

@@ -1,6 +1,6 @@
 # 24/7 Zero-Provider Public-Data Endpoints (v2.0)
 
-All 10 live endpoints run 24/7 against authoritative public sources (no stale databases, zero upstream people-data outages) and bill to one-time non-expiring Stripe credit packs from $5 (https://peoplesearch.im/pricing):
+All 10 live endpoints run 24/7 against authoritative public sources (no stale databases, zero upstream people-data outages) and bill to one-time Stripe credit packs from $5, valid for 12 months (https://peoplesearch.im/pricing):
 
 1. `GET /api/v1/tools/company-intel?domain=stripe.com` (All-in-one dossier)
 2. `GET /api/v1/tools/domain-whois?domain=stripe.com` (RDAP + TCP WHOIS registrar, age, expiry)
