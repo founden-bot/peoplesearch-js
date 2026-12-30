@@ -5,7 +5,7 @@
 
 export const DEFAULT_BASE_URL = "https://peoplesearch.im";
 export const DEFAULT_TIMEOUT_MS = 30_000;
-export const SDK_VERSION = "1.5.0";
+export const SDK_VERSION = "1.8.0";
 
 export class PeopleSearchError extends Error {
   constructor(message, statusCode = null, payload = null) {
@@ -136,6 +136,30 @@ export const OPENAI_TOOLS = [
   {
     type: "function",
     function: {
+      name: "find_people_at_companies",
+      description:
+        "Find the same role across up to 25 target companies in one call, with optional live-verified work emails (1 credit per new person, +1 per email found; misses refunded).",
+      parameters: {
+        type: "object",
+        properties: {
+          companies: {
+            type: "array",
+            minItems: 1,
+            maxItems: 25,
+            items: { type: "string" },
+            description: "1-25 company websites, LinkedIn company URLs, or company names.",
+          },
+          who: { type: "string", description: "Plain-English role to find at each company (e.g. 'VP of Sales or Founder')." },
+          per_company: { type: "integer", minimum: 1, maximum: 10, default: 2 },
+          with_email: { type: "boolean", default: true },
+        },
+        required: ["companies"],
+      },
+    },
+  },
+  {
+    type: "function",
+    function: {
       name: "tech_stack",
       description: "Detect CMS, ecommerce, analytics, CRM, payments, CDN/hosting, and JS frameworks on any live website (1 credit).",
       parameters: {
@@ -247,6 +271,29 @@ export class PeopleSearchClient {
     if (opts.page !== undefined) payload.page = opts.page;
     if (opts.drop !== undefined) payload.drop = opts.drop;
     return this._request("POST", "/api/v1/deliver", { body: payload });
+  }
+
+  /** Find the same role across up to 25 companies in one call (websites, LinkedIn company pages, or names). */
+  peopleAtCompanies(companies, opts = {}) {
+    const payload = { companies: Array.isArray(companies) ? companies : [] };
+    if (opts.who !== undefined && opts.who !== null) payload.who = opts.who;
+    if (opts.query !== undefined && opts.query !== null) payload.query = opts.query;
+    if (opts.filters !== undefined) payload.filters = opts.filters;
+    if (opts.perCompany !== undefined) payload.perCompany = opts.perCompany;
+    if (opts.withEmail !== undefined) payload.withEmail = Boolean(opts.withEmail);
+    return this._request("POST", "/api/v1/companies/people", { body: payload });
+  }
+
+  /** Identify the most likely hiring manager for an open role (free preview returning a token for revealProfile). */
+  findHiringManager(input = {}) {
+    const body = {};
+    if (input.job) body.job = input.job;
+    if (input.company) body.company = input.company;
+    if (input.site) body.site = input.site;
+    if (input.place) body.place = input.place;
+    if (input.post) body.post = input.post;
+    if (input.wait !== undefined) body.wait = input.wait;
+    return this._request("POST", "/api/v1/hiring-manager", { body });
   }
 
   revealProfile(token, opts = {}) {
@@ -396,6 +443,13 @@ export class PeopleSearchClient {
     if (name === "deliver_people") {
       return this.deliverPeople(args.query, {
         count: args.count ?? 5,
+        withEmail: args.with_email ?? true,
+      });
+    }
+    if (name === "find_people_at_companies") {
+      return this.peopleAtCompanies(args.companies, {
+        who: args.who,
+        perCompany: args.per_company ?? 2,
         withEmail: args.with_email ?? true,
       });
     }
