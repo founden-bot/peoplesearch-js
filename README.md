@@ -36,14 +36,21 @@ const delivered = await client.deliverPeople("VP of Sales at B2B SaaS companies 
   withEmail: true,
 });
 
-// 3. Find a verified work email by name and company domain
+// 3. Find the same role across up to 25 target companies in one call
+const accountLeads = await client.peopleAtCompanies(["stripe.com", "linear.app", "vercel.com"], {
+  who: "VP of Sales or Head of Growth",
+  perCompany: 2,
+  withEmail: true,
+});
+
+// 4. Find a verified work email by name and company domain
 const email = await client.findWorkEmail({
   firstname: "Patrick",
   lastname: "Collison",
   companyOrDomain: "stripe.com",
 });
 
-// 4. Verify an email address in real time
+// 5. Verify an email address in real time
 const check = await client.verifyEmail("jane@example.com");
 ```
 
