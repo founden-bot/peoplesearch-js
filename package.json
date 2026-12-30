@@ -1,7 +1,7 @@
 {
   "name": "peoplesearch",
-  "version": "1.7.0",
-  "description": "Official TypeScript/JavaScript SDK and CLI for PeopleSearch.im: B2B people search, work emails and company data, with a ready-made people search to embed in your own product.",
+  "version": "1.7.1",
+  "description": "Official TypeScript/JavaScript SDK and CLI for PeopleSearch.im: B2B people search, work emails and company data, with a white-label people search UI to embed in your own product.",
   "type": "module",
   "main": "./index.cjs",
   "module": "./index.mjs",

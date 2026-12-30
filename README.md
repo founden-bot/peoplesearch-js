@@ -3,7 +3,7 @@
 Official zero-dependency TypeScript/JavaScript SDK and CLI for [PeopleSearch.im](https://peoplesearch.im): plain-English B2B people and company search, live-verified work emails, email verification, LinkedIn enrichment, and OpenAI-compatible AI agent tool definitions.
 
 - **Zero dependencies** (uses standard `fetch`; works on Node 18+, Edge, Bun, and Deno)
-- **Ready to embed**: a people search for the users of your own product ([how](#put-people-search-in-your-own-product))
+- **White-label people search UI, ready to embed**: a React component for Next.js or one HTML tag, for the users of your own product ([how](#put-people-search-in-your-own-product)). Show the results to your own customers under [partner terms you accept online](https://peoplesearch.im/data-partners), from $19 a month
 - **Full TypeScript definitions** included, dual ESM + CommonJS
 - **Pay-as-you-go credits** (from $5 for 100 credits, $50 Scale for 1,800 credits, $150 Agency for 5,600 credits, or rollover plans from $19/mo; misses refunded automatically)
 - **Runnable MCP server** for Claude, Cursor, Windsurf, and Codex via `npx -y peoplesearch-mcp`
@@ -90,7 +90,7 @@ Searching is free, up to a daily number that grows with what you spend. If your 
 
 **People who opt out leave your product too.** `syncRemovals` names the people you opened who asked out of the data since the last run (`match: "same_name"` means somebody gave only a name: hide that person, and check that it is them before you delete), and `client.requestRemoval` passes on a request one of them sent you. Both are free.
 
-You may sell this to your own customers once you accept the [partner terms](https://peoplesearch.im/legal/partner-terms) online. No sales call, no minimum, ordinary prepaid credits. The whole guide, with Python and PHP: https://peoplesearch.im/developers/embed
+You may sell this to your own customers once you accept the [partner terms](https://peoplesearch.im/legal/partner-terms) online. No sales call and no minimum: take a [monthly plan from $19](https://peoplesearch.im/data-partners#prices) or a prepaid pack. The whole guide, with Python and PHP: https://peoplesearch.im/developers/embed
 
 ## CLI usage
 
