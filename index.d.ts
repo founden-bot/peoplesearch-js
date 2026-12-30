@@ -36,6 +36,25 @@ export interface DeliverPeopleOptions {
   newOnly?: boolean;
 }
 
+export type CompanyInput = string | { linkedin_url?: string; website?: string; name?: string };
+
+export interface PeopleAtCompaniesOptions {
+  who?: string;
+  query?: string;
+  filters?: Record<string, unknown>;
+  perCompany?: number;
+  withEmail?: boolean;
+}
+
+export interface FindHiringManagerInput {
+  job?: string;
+  company?: string;
+  site?: string;
+  place?: string;
+  post?: string;
+  wait?: number;
+}
+
 export interface FindWorkEmailInput {
   firstname: string;
   lastname: string;
@@ -113,6 +132,10 @@ export class PeopleSearchClient {
   searchPeople(query?: string | null, opts?: SearchPeopleOptions): Promise<Record<string, unknown>>;
   searchCompanies(query?: string | null, opts?: SearchCompaniesOptions): Promise<Record<string, unknown>>;
   deliverPeople(query?: string | null, opts?: DeliverPeopleOptions): Promise<Record<string, unknown>>;
+  /** Find the same role across up to 25 companies in one call (1 credit per new person, +1 per verified email found). */
+  peopleAtCompanies(companies: CompanyInput[], opts?: PeopleAtCompaniesOptions): Promise<Record<string, unknown>>;
+  /** Identify the most likely hiring manager for an open job posting (free preview with a reveal token). */
+  findHiringManager(input: FindHiringManagerInput): Promise<Record<string, unknown>>;
   revealProfile(token: string, opts?: { withEmail?: boolean; reference?: string | number }): Promise<Record<string, unknown>>;
   /** `onlyIfStarted`: where a lookup started before stands, never starting (nor charging) one; `idle` when none was. */
   getWorkEmail(personId: string, opts?: { onlyIfStarted?: boolean; reference?: string | number }): Promise<Record<string, unknown>>;
