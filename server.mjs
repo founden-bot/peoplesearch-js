@@ -169,7 +169,7 @@ export function createPeopleSearchHandler(options) {
           total: res.total ?? 0,
           people: (res.results || []).map((r) => ({
             key: r.key, token: r.token, name: r.maskedName ?? null, title: r.title ?? null, industry: r.industry ?? null,
-            companySize: r.companySize ?? null, location: r.location ?? null,
+            companySize: r.companySize ?? null, location: r.location ?? null, emailChance: r.emailChance ?? null,
           })),
           next: res.token ?? null,
           // Filters nobody matched that were left out, so your user can be told the search was widened.
@@ -290,7 +290,7 @@ function sampleAnswer(action, body, { email, pageSize, fail }) {
     const people = [...SAMPLE].sort((a, b) => score(b) - score(a) || a.i - b.i).slice(0, pageSize);
     return json(200, {
       ok: true, sample: true, total: SAMPLE.length, next: null, widened: [],
-      people: people.map((p) => ({ key: `sample-${p.i}`, token: `sample-${p.i}`, name: mask(p), title: p.title, industry: p.industry, companySize: p.size, location: p.location })),
+      people: people.map((p) => ({ key: `sample-${p.i}`, token: `sample-${p.i}`, name: mask(p), title: p.title, industry: p.industry, companySize: p.size, location: p.location, emailChance: "good" })),
     });
   }
   const p = SAMPLE[Number(String(body.token ?? body.id ?? "").replace("sample-", ""))];

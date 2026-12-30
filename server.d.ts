@@ -51,6 +51,8 @@ export interface PersonPreview {
   industry: string | null;
   companySize: number | null;
   location: string | null;
+  /** How likely a work email is found for them, known before they are opened. People who fit equally come likeliest first. */
+  emailChance: "good" | "fair" | "poor" | null;
 }
 
 export interface Person {

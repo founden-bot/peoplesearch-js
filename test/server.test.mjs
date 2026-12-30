@@ -32,12 +32,12 @@ test("refuses to be built without authorize, and spends nothing on a caller it r
 });
 
 test("a search returns previews and nothing of our account or brand", async () => {
-  const { calls, fetchImpl } = api({ "/api/v1/search": { ok: true, total: 7, balance: 42, topUp: { message: "Buy at peoplesearch.im" }, token: "next", relaxed: ["industry"], results: [{ key: "k1", token: "t1", maskedName: "Jane D.", title: "CTO", industry: null, companySize: 10, location: "Berlin" }] } });
+  const { calls, fetchImpl } = api({ "/api/v1/search": { ok: true, total: 7, balance: 42, topUp: { message: "Buy at peoplesearch.im" }, token: "next", relaxed: ["industry"], results: [{ key: "k1", token: "t1", maskedName: "Jane D.", title: "CTO", industry: null, companySize: 10, location: "Berlin", emailChance: "fair" }] } });
   const res = await createPeopleSearchHandler({ apiKey: "secret-key", authorize: signedIn, fetch: fetchImpl })(post({ action: "search", query: " cto in berlin ", limit: 500 }));
   const raw = await res.text();
   assert.equal(res.status, 200);
   assert.doesNotMatch(raw, /peoplesearch|balance|topUp|secret-key/i);
-  assert.deepEqual(JSON.parse(raw), { ok: true, total: 7, next: "next", widened: ["industry"], people: [{ key: "k1", token: "t1", name: "Jane D.", title: "CTO", industry: null, companySize: 10, location: "Berlin" }] });
+  assert.deepEqual(JSON.parse(raw), { ok: true, total: 7, next: "next", widened: ["industry"], people: [{ key: "k1", token: "t1", name: "Jane D.", title: "CTO", industry: null, companySize: 10, location: "Berlin", emailChance: "fair" }] });
   assert.equal(calls[0].body.limit, 10);
   assert.equal(calls[0].body.query, "cto in berlin");
   assert.equal(calls[0].auth, "Bearer secret-key");
