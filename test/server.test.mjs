@@ -189,3 +189,19 @@ test("syncRemovals reads every page once and never takes a failure for nobody", 
   const down = api({ "/api/v1/removals": { ok: false, status: 503, error: "unavailable" } });
   await assert.rejects(syncRemovals({ apiKey: "k", fetch: down.fetchImpl, onRemoved: () => {} }));
 });
+
+test("usage lists what your credits went to, and an email your account could not pay for is told to you", async () => {
+  const { PeopleSearchClient } = await import("../index.mjs");
+  const { calls, fetchImpl } = api({
+    "/api/v1/usage": { ok: true, usage: [{ entry: "e", at: "2026-12-29T14:03:11Z", credits: 1, what: "person", id: "p", lookup: null }], next: "more", checkedAt: "2026-12-30T00:00:00Z" },
+    "/api/v1/reveal": { ok: true, id: "p1", emailUnpaid: true, profile: { name: "Jo Lee", emailStatus: "idle" }, credits: 1 },
+  });
+  const page = await new PeopleSearchClient({ apiKey: "k", fetch: fetchImpl }).usage({ since: "2026-12-29T00:00:00Z", page: "n1" });
+  assert.equal(page.usage[0].credits, 1);
+  assert.match(calls[0].search, /since=2026-12-29.*page=n1|page=n1.*since=2026-12-29/);
+  const told = [];
+  const h = createPeopleSearchHandler({ apiKey: "k", fetch: fetchImpl, authorize: () => ({ customerId: "acme" }), onError: (e) => { told.push(e.message); } });
+  const r = await h(new Request("https://app.test/x", { method: "POST", body: JSON.stringify({ action: "reveal", token: "t" }) }));
+  assert.equal((await r.json()).person.emailStatus, "idle");
+  assert.match(told.join(), /no credit left/);
+});

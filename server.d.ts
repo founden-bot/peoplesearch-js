@@ -5,7 +5,7 @@ export type PeopleSearchAction = "search" | "reveal" | "email";
 /**
  * Who is asking. `credits` is what they have left with YOU, and a call that could cost more is refused before it is made:
  * opening a person needs 2 (1 without the email), also when they turn out to be opened before, which is free. An email
- * already on its way is still answered at 0. Two calls at the same moment read the same number: lower it in one step.
+ * already on its way is still answered at 0, so somebody can end 1 below for each of those. Two calls at the same moment read the same number: lower it in one step.
  */
 export interface PeopleSearchCaller {
   customerId?: string | number | null;

@@ -47,6 +47,24 @@ export interface FindLinkedInProfileInput {
   jobTitle?: string;
 }
 
+export interface UsageEntry {
+  entry: string;
+  at: string;
+  /** Above 0: used. Below 0: given back. */
+  credits: number;
+  /** `people`: several opened in one deliver call. `search`: one past the free ones. `lookup`: a tool, named in `lookup`. */
+  what: "person" | "email" | "people" | "search" | "lookup" | "other";
+  /** The person, by the id their unlock gave you. */
+  id: string | null;
+  lookup: string | null;
+}
+export interface UsagePage {
+  ok: true;
+  usage: UsageEntry[];
+  next: string | null;
+  checkedAt: string;
+}
+
 /** "person": the request named this person. "same_name": it gave only a name, and this is somebody of that name. */
 export type RemovalMatch = "person" | "same_name";
 
@@ -123,6 +141,9 @@ export class PeopleSearchClient {
 
   /** The people your account unlocked who were removed since a moment, by the id each unlock gave you. Free. */
   removals(opts?: { since?: string; limit?: number }): Promise<RemovalsPage>;
+  /** What your credits went to since a moment, one entry per charge and return. Pass `next` as `page` until it is null, and
+   *  `checkedAt` as the `since` of the next run: every entry then comes once. Free. */
+  usage(opts?: { since?: string; limit?: number; page?: string }): Promise<UsagePage>;
   /** Which of the people you hold are removed (up to 500 a call). Free. */
   checkRemovals(people: NamedPerson[]): Promise<{ ok: true; checked: number; removed: { index: number; id: string | number | null; match: RemovalMatch }[]; unreadable: number[] }>;
   /** Pass on a person's request to be removed: a linkedinUrl, an email, or a name with their company. Free. */

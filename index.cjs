@@ -371,6 +371,12 @@ class PeopleSearchClient {
     return this._request("GET", "/api/v1/removals", { params: { since: opts.since, limit: opts.limit } });
   }
 
+  /** What your credits went to since a moment, one entry per charge and return: { usage, next, checkedAt }. Pass `next` as
+   *  `page` until it is null, and `checkedAt` as the `since` of the next run. Free. */
+  usage(opts = {}) {
+    return this._request("GET", "/api/v1/usage", { params: { since: opts.since, limit: opts.limit, page: opts.page } });
+  }
+
   /** Which of the people you hold are removed: up to 500 of { id?, linkedinUrl?, email?, name?, company? }. */
   checkRemovals(people) {
     return this._request("POST", "/api/v1/removals/check", { body: { people } });

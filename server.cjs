@@ -185,6 +185,8 @@ function createPeopleSearchHandler(options) {
         const res = await client.revealProfile(token, { withEmail: email });
         person = personOf(res.profile || {}, res.id ?? null);
         answer = { ok: true, person };
+        // Your user sees no email and cannot know why: this is about your own account, so you are told.
+        if (res.emailUnpaid) await report(new Error("Your PeopleSearch.im account had no credit left for this person's work email."), { action, customerId });
       } else {
         const id = text(body.id, 100);
         if (!id) return fail("bad_request");
