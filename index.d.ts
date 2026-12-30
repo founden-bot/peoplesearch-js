@@ -92,7 +92,8 @@ export class PeopleSearchClient {
   searchCompanies(query?: string | null, opts?: SearchCompaniesOptions): Promise<Record<string, unknown>>;
   deliverPeople(query?: string | null, opts?: DeliverPeopleOptions): Promise<Record<string, unknown>>;
   revealProfile(token: string, opts?: { withEmail?: boolean }): Promise<Record<string, unknown>>;
-  getWorkEmail(personId: string): Promise<Record<string, unknown>>;
+  /** `onlyIfStarted`: where a lookup started before stands, never starting (nor charging) one; `idle` when none was. */
+  getWorkEmail(personId: string, opts?: { onlyIfStarted?: boolean }): Promise<Record<string, unknown>>;
 
   runTool(tool: string, input: Record<string, unknown>): Promise<Record<string, unknown>>;
   findWorkEmail(input: FindWorkEmailInput): Promise<Record<string, unknown>>;

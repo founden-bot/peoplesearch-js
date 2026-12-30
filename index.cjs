@@ -5,7 +5,7 @@
 
 const DEFAULT_BASE_URL = "https://peoplesearch.im";
 const DEFAULT_TIMEOUT_MS = 30_000;
-const SDK_VERSION = "1.4.1";
+const SDK_VERSION = "1.5.0";
 
 class PeopleSearchError extends Error {
   constructor(message, statusCode = null, payload = null) {
@@ -254,8 +254,8 @@ class PeopleSearchClient {
     return this._request("POST", "/api/v1/reveal", { body });
   }
 
-  getWorkEmail(personId) {
-    return this._request("POST", "/api/v1/email", { body: { id: personId } });
+  getWorkEmail(personId, opts = {}) {
+    return this._request("POST", "/api/v1/email", { body: opts.onlyIfStarted ? { id: personId, onlyIfStarted: true } : { id: personId } });
   }
 
   // ---- Single-Lookup Tools (/api/v1/tools) ----

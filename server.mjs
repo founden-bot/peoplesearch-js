@@ -113,7 +113,8 @@ export function createPeopleSearchHandler(options) {
     else if (typeof console !== "undefined") console.error(`[people search] ${context.action}: ${error?.message || error}`);
   };
 
-  return async function peopleSearchHandler(request) {
+  // `node` is Express's own request when toNodeHandler wraps this; a framework's own second argument has no `req`.
+  return async function peopleSearchHandler(request, node) {
     let body;
     try {
       const raw = await request.text();
@@ -129,7 +130,7 @@ export function createPeopleSearchHandler(options) {
     // Who is asking, by your own sign-in. A throw is a refusal too.
     let caller = null;
     try {
-      caller = await opts.authorize(request, { action });
+      caller = await opts.authorize(request, { action, personId: action === "email" ? text(body.id, 100) || null : null, req: node?.req });
     } catch (error) {
       await report(error, { action, customerId: null });
       return fail("unauthorized");
@@ -139,8 +140,11 @@ export function createPeopleSearchHandler(options) {
     const allowance = caller === true ? undefined : caller.credits;
     const email = body.withEmail === undefined ? withEmail : body.withEmail === true;
     // An allowance you give is checked at the most the call can cost, before anything is spent.
-    const most = action === "reveal" ? (email ? 2 : 1) : action === "email" ? 1 : 0;
+    const most = action === "reveal" ? (email ? 2 : 1) : 0;
     if (typeof allowance === "number" && allowance < most) return fail("out_of_credits");
+    // An email already on its way was paid for when the person was opened: with nothing left it is still answered, and
+    // only a new lookup is refused.
+    const spent = action === "email" && typeof allowance === "number" && allowance < 1;
 
     if (sample) return sampleAnswer(action, body, { email, pageSize, fail });
     if (!apiKey) {
@@ -184,7 +188,8 @@ export function createPeopleSearchHandler(options) {
       } else {
         const id = text(body.id, 100);
         if (!id) return fail("bad_request");
-        const res = await client.getWorkEmail(id);
+        const res = await client.getWorkEmail(id, { onlyIfStarted: spent });
+        if (spent && res.emailStatus === "idle") return fail("out_of_credits");
         answer = { ok: true, id, email: res.emailStatus === "found" ? (res.email ?? null) : null, emailStatus: ["found", "searching"].includes(res.emailStatus) ? res.emailStatus : "not_found" };
       }
     } catch (error) {
@@ -232,7 +237,7 @@ export function toNodeHandler(handler) {
       headers,
       body: typeof payload === "string" ? payload : JSON.stringify(payload ?? {}),
     });
-    const answer = await handler(request);
+    const answer = await handler(request, { req });
     raw.statusCode = answer.status;
     answer.headers.forEach((value, name) => raw.setHeader(name, value));
     raw.end(await answer.text());

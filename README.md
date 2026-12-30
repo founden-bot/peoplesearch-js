@@ -75,6 +75,10 @@ export const POST = createPeopleSearchHandler({
 });
 ```
 
+In Express, wrap it in `toNodeHandler` and read your own signed-in user from the second argument: `authorize: (request, { req }) => (req.user ? { customerId: req.user.companyId } : null)`.
+
+**What is counted.** Opening a person counts 1 credit, and their work email 1 more once it is found. Somebody you opened before and a call that fails count 0. Nothing counted is taken back later. Return `credits` from `authorize` to give a customer an allowance: opening a person needs 2 left (1 without the email), and an email already on its way still arrives at 0.
+
 Searching is free, up to a daily number that grows with what you spend. If your users look around more than that, add `payPastFree: true`: a search past the free ones (each page of results is one) then costs 1 credit, only when it finds somebody, and `onUsage` reports it with `action: "search"`. Without it such a search is refused and `onError` says why.
 
 **Any page, without React.** The same search as one HTML tag that talks to your route:
@@ -84,7 +88,7 @@ Searching is free, up to a daily number that grows with what you spend. If your 
 <people-search endpoint="/api/people-search"></people-search>
 ```
 
-**People who opt out leave your product too.** `syncRemovals` names the people you opened who asked out of the data since the last run, and `client.requestRemoval` passes on a request one of them sent you. Both are free.
+**People who opt out leave your product too.** `syncRemovals` names the people you opened who asked out of the data since the last run (`match: "same_name"` means somebody gave only a name: hide that person, and check that it is them before you delete), and `client.requestRemoval` passes on a request one of them sent you. Both are free.
 
 You may sell this to your own customers once you accept the [partner terms](https://peoplesearch.im/legal/partner-terms) online. No sales call, no minimum, ordinary prepaid credits. The whole guide, with Python and PHP: https://peoplesearch.im/developers/embed
 

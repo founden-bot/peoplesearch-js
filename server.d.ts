@@ -2,7 +2,11 @@ import type { RemovalMatch } from "./index.js";
 
 export type PeopleSearchAction = "search" | "reveal" | "email";
 
-/** Who is asking. `credits` is what they have left with YOU: a call that could cost more is refused before it is made. */
+/**
+ * Who is asking. `credits` is what they have left with YOU, and a call that could cost more is refused before it is made:
+ * opening a person needs 2 (1 without the email), also when they turn out to be opened before, which is free. An email
+ * already on its way is still answered at 0. Two calls at the same moment read the same number: lower it in one step.
+ */
 export interface PeopleSearchCaller {
   customerId?: string | number | null;
   credits?: number;
@@ -18,11 +22,19 @@ export interface PeopleSearchUsage {
 
 export type PeopleSearchFailure = "unauthorized" | "out_of_credits" | "bad_request" | "empty_query" | "expired" | "removed" | "unavailable";
 
+export interface PeopleSearchContext {
+  action: PeopleSearchAction;
+  /** On `email`: the person asked for, the `id` you got when they were opened. Refuse one this customer never opened. */
+  personId: string | null;
+  /** Express's, Fastify's or Node's own request when `toNodeHandler` wraps the handler (`req.user`, `req.session`). */
+  req?: any;
+}
+
 export interface PeopleSearchHandlerOptions {
   /** Your API key. Left out: the PEOPLESEARCH_API_KEY environment variable. */
   apiKey?: string;
   /** Runs before every call. Return who is asking, or null to refuse (401, nothing spent). */
-  authorize: (request: Request, context: { action: PeopleSearchAction }) => PeopleSearchCaller | true | null | undefined | false | Promise<PeopleSearchCaller | true | null | undefined | false>;
+  authorize: (request: Request, context: PeopleSearchContext) => PeopleSearchCaller | true | null | undefined | false | Promise<PeopleSearchCaller | true | null | undefined | false>;
   /** After a call that kept credits: count it against the customer. */
   onUsage?: (usage: PeopleSearchUsage) => void | Promise<void>;
   /** What went wrong on your side of it (no credits left, a wrong key). Your user only reads "not available right now". */
@@ -39,6 +51,7 @@ export interface PeopleSearchHandlerOptions {
   sample?: boolean;
   baseUrl?: string;
   timeoutMs?: number;
+  /** For your own tests: answers in place of our API. Give any `apiKey` with it, since without one you get sample people. */
   fetch?: typeof globalThis.fetch;
 }
 
@@ -81,10 +94,10 @@ export type FailureAnswer = { ok: false; error: PeopleSearchFailure; message: st
 export declare const DEFAULT_MESSAGES: Record<PeopleSearchFailure, string>;
 
 /** The people search for your own users: a standard Request in, a standard Response out. */
-export declare function createPeopleSearchHandler(options: PeopleSearchHandlerOptions): (request: Request) => Promise<Response>;
+export declare function createPeopleSearchHandler(options: PeopleSearchHandlerOptions): (request: Request, node?: any) => Promise<Response>;
 
 /** The same handler for Express, Fastify or plain Node. */
-export declare function toNodeHandler(handler: (request: Request) => Promise<Response>): (req: any, res: any) => Promise<void>;
+export declare function toNodeHandler(handler: (request: Request, node?: any) => Promise<Response>): (req: any, res: any) => Promise<void>;
 
 /** Once a day: take the people who asked out of our data out of your product. Throws when the list could not be read. */
 export declare function syncRemovals(options: {

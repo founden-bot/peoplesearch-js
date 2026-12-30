@@ -84,6 +84,31 @@ test("a search past the free ones is paid only when you said so, reported, and n
   assert.deepEqual(usage[0], { customerId: "cust_1", action: "search", credits: 1, personId: null });
 });
 
+test("an email already paid for is answered with nothing left, a new lookup is not, and Express's own request reaches authorize", async () => {
+  for (const [make, wrap] of [[createPeopleSearchHandler, toNodeHandler], [cjs.createPeopleSearchHandler, cjs.toNodeHandler]]) {
+    let state = "found";
+    const { calls, fetchImpl } = api({ "/api/v1/email": () => (state === "found" ? { ok: true, emailStatus: "found", email: "j@acme.test", credits: 1 } : { ok: true, emailStatus: state, email: null, credits: 0 }) });
+    const usage = []; const seen = [];
+    const h = (credits) => make({ apiKey: "k", fetch: fetchImpl, onUsage: (u) => { usage.push(u); }, authorize: (_r, c) => { seen.push(c); return { customerId: c.req?.user ?? "c", credits }; } });
+    const ask = () => post({ action: "email", id: "p1" });
+    assert.equal((await (await h(0)(ask())).json()).email, "j@acme.test");
+    state = "searching";
+    assert.equal((await (await h(0)(ask())).json()).emailStatus, "searching");
+    state = "idle";
+    assert.equal((await h(0)(ask())).status, 402);
+    await h(3)(ask());
+    assert.deepEqual(calls.map((c) => c.body), [{ id: "p1", onlyIfStarted: true }, { id: "p1", onlyIfStarted: true }, { id: "p1", onlyIfStarted: true }, { id: "p1" }]);
+    assert.deepEqual(usage, [{ customerId: "c", action: "email", credits: 1, personId: "p1" }]);
+    assert.equal(seen[0].personId, "p1");
+    // Next.js passes its own second argument.
+    await h(3)(ask(), { params: Promise.resolve({}) });
+    assert.equal(seen.at(-1).req, undefined);
+    const out = {}; const req = { body: { action: "email", id: "p1" }, headers: { host: "x.test" }, url: "/p", user: "cust_9" };
+    await wrap(h(3))(req, { setHeader() {}, end(t) { out.text = t; } });
+    assert.equal(seen.at(-1).req.user, "cust_9");
+  }
+});
+
 test("your own empty balance is your news, not your customer's", async () => {
   const errors = [];
   const { fetchImpl } = api({ "/api/v1/reveal": { ok: false, status: 402, error: "insufficient", topUp: { buyUrl: "https://peoplesearch.im/buy/x" } } });
