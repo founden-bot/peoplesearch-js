@@ -16,6 +16,8 @@ export interface SearchPeopleOptions {
   drop?: string[];
   /** With a key: once the account's free searches are used, this search costs 1 credit (only when it finds somebody) instead of being refused. A free search is never charged; `charged` in the answer says which it was. */
   payPastFree?: boolean;
+  /** Whom it is for, in your own words (a customer's number, up to 100 characters): `usage()` gives it back. */
+  reference?: string | number;
 }
 
 export interface SearchCompaniesOptions {
@@ -57,6 +59,8 @@ export interface UsageEntry {
   /** The person, by the id their unlock gave you. */
   id: string | null;
   lookup: string | null;
+  /** Whom it was for: the `reference` you sent with the call. `createPeopleSearchHandler` sends your `customerId`. */
+  reference: string | null;
 }
 export interface UsagePage {
   ok: true;
@@ -109,9 +113,9 @@ export class PeopleSearchClient {
   searchPeople(query?: string | null, opts?: SearchPeopleOptions): Promise<Record<string, unknown>>;
   searchCompanies(query?: string | null, opts?: SearchCompaniesOptions): Promise<Record<string, unknown>>;
   deliverPeople(query?: string | null, opts?: DeliverPeopleOptions): Promise<Record<string, unknown>>;
-  revealProfile(token: string, opts?: { withEmail?: boolean }): Promise<Record<string, unknown>>;
+  revealProfile(token: string, opts?: { withEmail?: boolean; reference?: string | number }): Promise<Record<string, unknown>>;
   /** `onlyIfStarted`: where a lookup started before stands, never starting (nor charging) one; `idle` when none was. */
-  getWorkEmail(personId: string, opts?: { onlyIfStarted?: boolean }): Promise<Record<string, unknown>>;
+  getWorkEmail(personId: string, opts?: { onlyIfStarted?: boolean; reference?: string | number }): Promise<Record<string, unknown>>;
 
   runTool(tool: string, input: Record<string, unknown>): Promise<Record<string, unknown>>;
   findWorkEmail(input: FindWorkEmailInput): Promise<Record<string, unknown>>;

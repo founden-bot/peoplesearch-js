@@ -8,6 +8,7 @@ export type PeopleSearchAction = "search" | "reveal" | "email";
  * already on its way is still answered at 0, so somebody can end 1 below for each of those. Two calls at the same moment read the same number: lower it in one step.
  */
 export interface PeopleSearchCaller {
+  /** Your own number for this customer, not their name: it goes with the call to PeopleSearch.im and comes back in `client.usage()`. */
   customerId?: string | number | null;
   credits?: number;
 }

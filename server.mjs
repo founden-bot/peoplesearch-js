@@ -153,6 +153,8 @@ export function createPeopleSearchHandler(options) {
     }
 
     const { client, state } = makeClient();
+    // Your customer's id goes with the call and comes back in client.usage(), so a bill can be made from that list alone.
+    const reference = customerId === null || customerId === undefined || String(customerId).length > 100 ? undefined : String(customerId);
     let answer;
     let person = null;
     try {
@@ -167,6 +169,7 @@ export function createPeopleSearchHandler(options) {
           page: text(body.page, 4000) || undefined,
           // A free search is never charged. A customer with nothing left of the allowance you gave stays on the free ones.
           payPastFree: payPastFree && !(typeof allowance === "number" && allowance < 1) ? true : undefined,
+          reference,
         });
         answer = {
           ok: true,
@@ -182,7 +185,7 @@ export function createPeopleSearchHandler(options) {
       } else if (action === "reveal") {
         const token = text(body.token, 8000);
         if (!token) return fail("bad_request");
-        const res = await client.revealProfile(token, { withEmail: email });
+        const res = await client.revealProfile(token, { withEmail: email, reference });
         person = personOf(res.profile || {}, res.id ?? null);
         answer = { ok: true, person };
         // Your user sees no email and cannot know why: this is about your own account, so you are told.
@@ -190,7 +193,7 @@ export function createPeopleSearchHandler(options) {
       } else {
         const id = text(body.id, 100);
         if (!id) return fail("bad_request");
-        const res = await client.getWorkEmail(id, { onlyIfStarted: spent });
+        const res = await client.getWorkEmail(id, { onlyIfStarted: spent, reference });
         if (spent && res.emailStatus === "idle") return fail("out_of_credits");
         answer = { ok: true, id, email: res.emailStatus === "found" ? (res.email ?? null) : null, emailStatus: ["found", "searching"].includes(res.emailStatus) ? res.emailStatus : "not_found" };
       }

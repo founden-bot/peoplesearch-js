@@ -97,7 +97,7 @@ test("an email already paid for is answered with nothing left, a new lookup is n
     state = "idle";
     assert.equal((await h(0)(ask())).status, 402);
     await h(3)(ask());
-    assert.deepEqual(calls.map((c) => c.body), [{ id: "p1", onlyIfStarted: true }, { id: "p1", onlyIfStarted: true }, { id: "p1", onlyIfStarted: true }, { id: "p1" }]);
+    assert.deepEqual(calls.map((c) => c.body), [{ id: "p1", onlyIfStarted: true, reference: "c" }, { id: "p1", onlyIfStarted: true, reference: "c" }, { id: "p1", onlyIfStarted: true, reference: "c" }, { id: "p1", reference: "c" }]);
     assert.deepEqual(usage, [{ customerId: "c", action: "email", credits: 1, personId: "p1" }]);
     assert.equal(seen[0].personId, "p1");
     // Next.js passes its own second argument.
@@ -204,4 +204,5 @@ test("usage lists what your credits went to, and an email your account could not
   const r = await h(new Request("https://app.test/x", { method: "POST", body: JSON.stringify({ action: "reveal", token: "t" }) }));
   assert.equal((await r.json()).person.emailStatus, "idle");
   assert.match(told.join(), /no credit left/);
+  assert.equal(calls.at(-1).body.reference, "acme", "your customer's id goes along and comes back in usage()");
 });

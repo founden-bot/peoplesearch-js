@@ -223,6 +223,7 @@ export class PeopleSearchClient {
     if (opts.page !== undefined) payload.page = opts.page;
     if (opts.drop !== undefined) payload.drop = opts.drop;
     if (opts.payPastFree !== undefined) payload.payPastFree = Boolean(opts.payPastFree);
+    if (opts.reference != null) payload.reference = opts.reference;
     return this._request("POST", "/api/v1/search", { body: payload });
   }
 
@@ -251,11 +252,12 @@ export class PeopleSearchClient {
   revealProfile(token, opts = {}) {
     const body = { token };
     if (opts.withEmail !== undefined) body.withEmail = Boolean(opts.withEmail);
+    if (opts.reference != null) body.reference = opts.reference;
     return this._request("POST", "/api/v1/reveal", { body });
   }
 
   getWorkEmail(personId, opts = {}) {
-    return this._request("POST", "/api/v1/email", { body: opts.onlyIfStarted ? { id: personId, onlyIfStarted: true } : { id: personId } });
+    return this._request("POST", "/api/v1/email", { body: { id: personId, ...(opts.onlyIfStarted ? { onlyIfStarted: true } : {}), ...(opts.reference != null ? { reference: opts.reference } : {}) } });
   }
 
   // ---- Single-Lookup Tools (/api/v1/tools) ----
