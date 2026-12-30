@@ -5,7 +5,7 @@
 
 export const DEFAULT_BASE_URL = "https://peoplesearch.im";
 export const DEFAULT_TIMEOUT_MS = 30_000;
-export const SDK_VERSION = "1.3.2";
+export const SDK_VERSION = "1.4.0";
 
 export class PeopleSearchError extends Error {
   constructor(message, statusCode = null, payload = null) {
@@ -222,6 +222,7 @@ export class PeopleSearchClient {
     if (opts.limit !== undefined) payload.limit = opts.limit;
     if (opts.page !== undefined) payload.page = opts.page;
     if (opts.drop !== undefined) payload.drop = opts.drop;
+    if (opts.payPastFree !== undefined) payload.payPastFree = Boolean(opts.payPastFree);
     return this._request("POST", "/api/v1/search", { body: payload });
   }
 

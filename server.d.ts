@@ -11,7 +11,7 @@ export interface PeopleSearchCaller {
 export interface PeopleSearchUsage {
   customerId: string | number | null;
   action: PeopleSearchAction;
-  /** What the call kept of your credits: 1 for a person, 1 more when their work email was found. Misses are 0. */
+  /** What the call kept of your credits: 1 for a person, 1 more when their work email was found, and with `payPastFree` 1 for a search past the free ones. Misses are 0. */
   credits: number;
   personId: string | null;
 }
@@ -29,6 +29,8 @@ export interface PeopleSearchHandlerOptions {
   onError?: (error: unknown, context: { action: PeopleSearchAction; customerId: string | number | null }) => void | Promise<void>;
   /** Look up the work email when a person is opened (default true). A request can say otherwise. */
   withEmail?: boolean;
+  /** Go on searching once your account's free searches are used: 1 credit a search, only when it finds somebody (default false: such a search is refused and `onError` says why). */
+  payPastFree?: boolean;
   /** People per page, 1 to 25 (default 10). */
   pageSize?: number;
   /** The words your user reads for each failure. */

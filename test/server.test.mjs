@@ -68,6 +68,22 @@ test("a customer out of their own allowance is refused before anything is spent"
   assert.equal(calls.length, 0);
 });
 
+test("a search past the free ones is paid only when you said so, reported, and never for a customer with nothing left", async () => {
+  const usage = [];
+  for (const make of [createPeopleSearchHandler, cjs.createPeopleSearchHandler]) {
+    const { calls, fetchImpl } = api({ "/api/v1/search": { ok: true, total: 3, results: [], credits: 1, charged: 1 } });
+    const h = (extra, caller = signedIn) => make({ apiKey: "k", authorize: caller, fetch: fetchImpl, onUsage: (u) => { usage.push(u); }, ...extra });
+    await h({ payPastFree: true })(post({ action: "search", query: "cfo" }));
+    await h({})(post({ action: "search", query: "cfo" }));
+    await h({ payPastFree: true }, () => ({ customerId: 1, credits: 0 }))(post({ action: "search", query: "cfo" }));
+    await h({ payPastFree: true })(post({ action: "search", query: "cfo", payPastFree: false }));
+    // Whether a search may cost something is the product's choice, never its user's.
+    await h({})(post({ action: "search", query: "cfo", payPastFree: true }));
+    assert.deepEqual(calls.map((c) => c.body.payPastFree), [true, undefined, undefined, true, undefined]);
+  }
+  assert.deepEqual(usage[0], { customerId: "cust_1", action: "search", credits: 1, personId: null });
+});
+
 test("your own empty balance is your news, not your customer's", async () => {
   const errors = [];
   const { fetchImpl } = api({ "/api/v1/reveal": { ok: false, status: 402, error: "insufficient", topUp: { buyUrl: "https://peoplesearch.im/buy/x" } } });

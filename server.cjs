@@ -15,6 +15,7 @@
  *       return user ? { customerId: user.companyId } : null; // null = refused, nothing spent
  *     },
  *     onUsage: async ({ customerId, credits }) => { await meter(customerId, credits); },
+ *     payPastFree: true, // searching goes on for 1 credit a search once your free searches are used
  *   });
  *
  * It takes a standard Request and returns a standard Response: Next.js, Remix, SvelteKit, Hono, Bun, Deno and Workers
@@ -86,6 +87,7 @@ function createPeopleSearchHandler(options) {
   const sample = opts.sample === true || (!apiKey && env.NODE_ENV !== "production");
   const pageSize = Math.min(25, Math.max(1, Math.floor(opts.pageSize ?? 10)));
   const withEmail = opts.withEmail !== false;
+  const payPastFree = opts.payPastFree === true;
 
   /** A client for one call that adds up the credits the answers say they kept. */
   const makeClient = () => {
@@ -159,6 +161,8 @@ function createPeopleSearchHandler(options) {
           filters,
           limit: Number.isInteger(asked) && asked > 0 ? Math.min(asked, pageSize) : pageSize,
           page: text(body.page, 4000) || undefined,
+          // A free search is never charged. A customer with nothing left of the allowance you gave stays on the free ones.
+          payPastFree: payPastFree && !(typeof allowance === "number" && allowance < 1) ? true : undefined,
         });
         answer = {
           ok: true,

@@ -14,6 +14,8 @@ export interface SearchPeopleOptions {
   limit?: number;
   page?: string;
   drop?: string[];
+  /** With a key: once the account's free searches are used, this search costs 1 credit (only when it finds somebody) instead of being refused. A free search is never charged; `charged` in the answer says which it was. */
+  payPastFree?: boolean;
 }
 
 export interface SearchCompaniesOptions {
