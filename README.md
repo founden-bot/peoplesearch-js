@@ -136,6 +136,8 @@ MIT
 | Starter | $19 | 500 | $0.038 | ~250 full profiles with verified work emails |
 | Scale | $50 | 1,800 | $0.028 | ~900 full profiles with verified work emails |
 | Agency | $150 | 5,600 | $0.027 | ~2,800 full profiles with verified work emails |
+| Enterprise Bulk | $299 | 11,000 | $0.027 | ~5,500 full profiles with verified work emails |
+| Volume Team | $499 | 19,000 | $0.026 | ~9,500 full profiles with verified work emails |
 
 Optional monthly rollover plans ($19/mo for 600 credits, $49/mo for 1,800 credits, $149/mo for 6,000 credits) and pay-per-call HTTP 402 agent endpoints (x402 USDC on Base and Stripe MPP on Tempo USDC.e) are also available. Credits spent on work email lookups are automatically refunded if no verified address is found.
 
@@ -177,3 +179,10 @@ Use the same PeopleSearch.im API key and shared credit balance ($0 seat fees) ac
 - **Perplexity (Desktop, Comet, Sonar workflows):** [Perplexity MCP Prospecting Guide](https://peoplesearch.im/mcp/perplexity)
 - **Gemini CLI:** Official Gemini CLI Extensions Gallery (`gemini extensions install https://github.com/founden-bot/peoplesearch-mcp`)
 - **Pricing:** 10 free credits on signup, Monthly Rollover Plans from $19/mo (unused credits roll over for up to 12 months, cancel anytime), or one-time packs from $5 (valid for 12 months) at [peoplesearch.im/pricing](https://peoplesearch.im/pricing).
+
+## High-Volume Packs ($5 to $499), Auto-Top-Up & Teams
+
+- **One-time prepaid packs (valid for 12 months, $0 seat fees):** Trial **$5** (100 cr; 150 cr with week-1 +50% Welcome bonus), Starter **$19** (500 cr), Scale **$50** (1,800 cr), Agency **$150** (5,600 cr), Enterprise Bulk **$299** (11,000 cr), and Volume Team **$499** (19,000 cr, $0.026/cr).
+- **Threshold Auto-Top-Up:** Opt in on any $19 to $499 pack so your balance refills automatically at 50 credits (configurable threshold 5 to 10,000 cr and monthly cap up to $20,000/mo, off anytime).
+- **Verified-only CSV deliverability & zero duplicate spend:** Separate mail-server-confirmed (`Verified`) addresses from uncertain rows, refund unfound emails automatically, skip previously unlocked people (`newOnly` / `new_only`), and download instant Stripe PDF team invoices.
+- **Built for recruiters, outbound sales teams, researchers, and AI-agent developers:** Estimate shared team credit pools at <https://peoplesearch.im/teams?utm_source=github&utm_medium=readme>, or read the [2027 pay-as-you-go contact lookup guide](https://peoplesearch.im/blog/pay-as-you-go-b2b-contact-lookup-without-annual-contracts-2027?utm_source=github&utm_medium=readme).
