@@ -205,3 +205,12 @@ Measured across **1,000 external production searches** and **953 completed exter
 - **Claude, Gemini & Perplexity MCP Agent:** [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/founden-bot/peoplesearch-python/blob/main/examples/notebooks/q1_claude_gemini_perplexity_mcp_agent.ipynb)
 - **Enterprise AWS Marketplace ($0.04/credit metered hourly, AWS Standard Contract):** [peoplesearch.im/developers/aws-marketplace](https://peoplesearch.im/developers/aws-marketplace)
 - **Audited Q1 2027 Live Accuracy Benchmark (Zero PII, CC-BY-4.0):** [DOI 10.5281/zenodo.25889070](https://zenodo.org/records/25889070)
+
+## Claude, Perplexity, Gemini & TypeScript Ecosystem
+
+- **Claude Code Skill, Gemini CLI Extension & Perplexity Sonar Kit:** https://github.com/founden-bot/peoplesearch-claude-gemini-perplexity-kit
+- **Vercel AI SDK (Claude / Gemini / Perplexity):** `npm install peoplesearch-ai-sdk@2.2.0`
+- **Mastra AI Agents:** `npm install mastra-peoplesearch@1.0.0`
+- **Windmill Workflows:** `npm install windmill-peoplesearch@1.0.0`
+- **Proxycurl Drop-in Replacement:** `npm install peoplesearch-proxycurl-shim@1.2.0`
+- **Q1 2027 Verified Accuracy Dataset (DOI):** https://doi.org/10.5281/zenodo.25889070
