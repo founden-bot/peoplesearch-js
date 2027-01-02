@@ -196,3 +196,12 @@ Measured across **1,000 external production searches** and **953 completed exter
 - **Live verified work-email hit rate:** **53.4%** overall (**61.1%** Recruiting/HR/Talent, **60.0%** C-Suite/Founders, **55.0%** Finance/Ops/Legal)
 - **Zero risk on misses:** **100%** automatic 1-credit refund whenever no verified work email is found (**71,035 refunds** issued all-time)
 - **Q1 2027 Monthly Rollover Plans (20% off Month 1 through Jan 15):** Starter **$15.20 mo 1** ($19/mo, 600 cr), **Growth $39.20 mo 1** ($49/mo, 1,800 cr/mo, rolls over 12 months), Agency **$119.20 mo 1** ($149/mo, 6,000 cr/mo), or one-time packs from **$5 Trial (150 cr with +50% first-pack welcome bonus)** at [peoplesearch.im/pricing](https://peoplesearch.im/pricing).
+
+
+## Run Live Worked Examples in One Click (Google Colab & AWS Marketplace)
+
+- **Q1 Recruiting & Hiring Manager Sprint:** [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/founden-bot/peoplesearch-python/blob/main/examples/notebooks/q1_recruiting_hiring_manager_sprint.ipynb)
+- **25-Domain B2B Company-List Enrichment:** [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/founden-bot/peoplesearch-python/blob/main/examples/notebooks/q1_b2b_company_list_enrichment.ipynb)
+- **Claude, Gemini & Perplexity MCP Agent:** [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/founden-bot/peoplesearch-python/blob/main/examples/notebooks/q1_claude_gemini_perplexity_mcp_agent.ipynb)
+- **Enterprise AWS Marketplace ($0.04/credit metered hourly, AWS Standard Contract):** [peoplesearch.im/developers/aws-marketplace](https://peoplesearch.im/developers/aws-marketplace)
+- **Audited Q1 2027 Live Accuracy Benchmark (Zero PII, CC-BY-4.0):** [DOI 10.5281/zenodo.25889070](https://zenodo.org/records/25889070)

@@ -64,7 +64,7 @@ test("supports peopleAtCompanies, findHiringManager, newOnly, and payPastFree", 
   assert.deepEqual(calls[2].body, { entity: "people", query: "VP Sales", payPastFree: true, reference: "acct-42" });
   assert.equal(calls[3].url, "https://peoplesearch.im/api/v1/deliver");
   assert.deepEqual(calls[3].body, { count: 5, withEmail: true, newOnly: true, query: "VP Sales" });
-  assert.match(calls[0].headers["User-Agent"], /^peoplesearch-js\/1\.8\.0$/);
+  assert.match(calls[0].headers["User-Agent"], /^peoplesearch-js\/1\.8\.1$/);
 });
 
 test("exposes the OpenAI function tool schemas and throws PeopleSearchError on 402", async () => {
